@@ -1,4 +1,4 @@
-"""
+﻿"""
 Deterministic scoring ASTs and anchor tables (PR 1).
 
 Templates implemented:
@@ -418,7 +418,7 @@ SUBJECT_17: SubjectSpec = {
             "indicators": [
                 {
                     "id": "S17-I01",
-                    "name": "% children 6–14 attending >=80%",
+                    "name": "% children 6â€“14 attending >=80%",
                     "unit": "%",
                     "direction": "+",
                     "anchors": [(40, 0), (55, 40), (70, 60), (85, 80), (90, 100)],
@@ -549,11 +549,7 @@ SUBJECT_17: SubjectSpec = {
     ],
 }
 
-SUBJECT_REGISTRY: dict[int, SubjectSpec] = {
-    1: SUBJECT_1,
-    11: SUBJECT_11,
-    17: SUBJECT_17,
-}
+
 
 # ---------------------------------------------------------------------------
 # SUBJECT 10: RURAL HOUSING (Tier 1, 7.14 pts)
@@ -1097,4 +1093,19 @@ SUBJECT_28: SubjectSpec = {
             ],
         },
     ],
+}
+
+# ---------------------------------------------------------------------------
+# SUBJECT REGISTRY (all Tier-1 subjects 10, 11, 13, 14, 17, 23, 28 + 1)
+# ---------------------------------------------------------------------------
+
+SUBJECT_REGISTRY: dict[int, SubjectSpec] = {
+    1: SUBJECT_1,
+    10: SUBJECT_10,
+    11: SUBJECT_11,
+    13: SUBJECT_13,
+    14: SUBJECT_14,
+    17: SUBJECT_17,
+    23: SUBJECT_23,
+    28: SUBJECT_28,
 }
