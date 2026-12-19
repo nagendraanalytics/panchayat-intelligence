@@ -49,10 +49,10 @@ jobs:
           psql -h localhost -U postgres -d panchayat -v ON_ERROR_STOP=1 -f db/init/02_schema.sql
           psql -h localhost -U postgres -d panchayat -v ON_ERROR_STOP=1 -f db/init/03_rls.sql
 
-      - name: Seed demo tenant and GP
+            - name: Seed demo tenant and GP
         env:
           DATABASE_URL: postgresql://postgres:secret@localhost:5432/panchayat
-          PYTHONPATH: backend
+          PYTHONPATH: ${{ github.workspace }}/backend
         run: |
           cd backend
           python scripts/seed_tenant.py
@@ -69,7 +69,7 @@ jobs:
       - name: Smoke test API
         env:
           DATABASE_URL: postgresql://postgres:secret@localhost:5432/panchayat
-          PYTHONPATH: backend
+          PYTHONPATH: ${{ github.workspace }}/backend
         run: |
           cd backend
           uvicorn app.main:app --host 0.0.0.0 --port 8000 &
