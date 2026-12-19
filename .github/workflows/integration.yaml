@@ -1,0 +1,76 @@
+name: Integration Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg15
+        env:
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: panchayat
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+
+      - name: Init database
+        env:
+          PGPASSWORD: secret
+        run: |
+          psql -h localhost -U postgres -d panchayat -f db/init/01_extensions.sql
+          psql -h localhost -U postgres -d panchayat -f db/init/02_schema.sql
+          psql -h localhost -U postgres -d panchayat -f db/init/03_rls.sql
+
+      - name: Seed tenant and GP
+        env:
+          DATABASE_URL: postgresql://postgres:secret@localhost:5432/panchayat
+          PYTHONPATH: backend
+        run: |
+          cd backend
+          python scripts/seed_tenant.py
+          python scripts/seed_gp.py
+
+      - name: Run tests
+        env:
+          DATABASE_URL: postgresql://postgres:secret@localhost:5432/panchayat
+        run: |
+          cd backend
+          pytest -v
+
+      - name: Smoke test API
+        env:
+          DATABASE_URL: postgresql://postgres:secret@localhost:5432/panchayat
+        run: |
+          cd backend
+          uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+          sleep 5
+          curl -s http://localhost:8000/health
+          curl -s http://localhost:8000/api/gp/LGD-999999
