@@ -1,6 +1,7 @@
-import psycopg
+﻿import psycopg
 from contextlib import contextmanager
 from app.config import settings
+
 
 def check_db():
     try:
@@ -10,7 +11,8 @@ def check_db():
         return "ok"
     except Exception as e:
         return f"error: {e}"
-        
+
+
 @contextmanager
 def tenant_cursor(tenant_id: str):
     conn = psycopg.connect(settings.DATABASE_URL)
