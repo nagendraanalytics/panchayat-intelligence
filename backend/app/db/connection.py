@@ -10,13 +10,14 @@ def check_db():
         return "ok"
     except Exception as e:
         return f"error: {e}"
-
+        
 @contextmanager
 def tenant_cursor(tenant_id: str):
     conn = psycopg.connect(settings.DATABASE_URL)
     try:
         with conn.cursor() as cur:
-            cur.execute("SET LOCAL app.tenant_id = %s", (tenant_id,))
+            # set_config accepts bind parameters; SET LOCAL does not.
+            cur.execute("SELECT set_config('app.tenant_id', %s, true)", (tenant_id,))
         yield conn.cursor()
         conn.commit()
     except Exception:
