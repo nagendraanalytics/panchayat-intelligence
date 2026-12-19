@@ -49,7 +49,7 @@ jobs:
           psql -h localhost -U postgres -d panchayat -v ON_ERROR_STOP=1 -f db/init/02_schema.sql
           psql -h localhost -U postgres -d panchayat -v ON_ERROR_STOP=1 -f db/init/03_rls.sql
 
-            - name: Seed demo tenant and GP
+      - name: Seed demo tenant and GP
         env:
           DATABASE_URL: postgresql://postgres:secret@localhost:5432/panchayat
           PYTHONPATH: ${{ github.workspace }}/backend
