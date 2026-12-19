@@ -1,0 +1,24 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #060913;
+  --panel: #0d1425;
+  --panel-2: #121b31;
+  --border: #1e2b4a;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --good: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+html, body { background: var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; min-height: 100%; }
+* { box-sizing: border-box; }
+.glass { background: linear-gradient(180deg, rgba(18,27,49,0.85), rgba(13,20,37,0.85)); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(12px); }
+.glow-border { box-shadow: 0 0 0 1px rgba(56,189,248,0.18), 0 0 30px rgba(56,189,248,0.08); }
+.grid-bg { background-image: linear-gradient(rgba(56,189,248,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.05) 1px, transparent 1px); background-size: 40px 40px; }
+@keyframes pulse-slow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+.pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
