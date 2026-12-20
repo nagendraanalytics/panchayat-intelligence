@@ -22,3 +22,19 @@ html, body { background: var(--bg); color: var(--text); font-family: ui-sans-ser
 .grid-bg { background-image: linear-gradient(rgba(56,189,248,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.05) 1px, transparent 1px); background-size: 40px 40px; }
 @keyframes pulse-slow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
+/* Fit IndiaMap SVG inside its container */
+.india-map-box svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 520px;
+  display: block;
+  margin: 0 auto;
+}
+
+.india-map-box svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 520px;
+  display: block;
+}

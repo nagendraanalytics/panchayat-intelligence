@@ -1,0 +1,3 @@
+gp_code,gp_name,block_code,district_code,state_code,pesa_flag,population,households,latitude,longitude,district_name,block_name
+LGD-200001,Sample GP One,BLK-20,DIST-20,KA,false,5200,1050,12.9716,77.5946,Bengaluru Rural,Nelamangala
+LGD-200002,Sample GP Two,BLK-21,DIST-21,KA,false,4800,980,13.3400,77.1000,Tumakuru,Gubbi

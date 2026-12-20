@@ -1,11 +1,11 @@
-version: "3.9"
 services:
   postgres:
     image: pgvector/pgvector:pg15
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secret}
       POSTGRES_DB: ${POSTGRES_DB:-panchayat}
-    ports: ["5432:5432"]
+    expose:
+      - "5432"
     volumes:
       - ./db/init:/db/init:ro
       - ./db/data:/var/lib/postgresql/data
@@ -17,31 +17,41 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports: ["6379:6379"]
+    expose:
+      - "6379"
 
   ollama:
     image: ollama/ollama:latest
-    ports: ["11434:11434"]
-    volumes: ["./ollama/data:/root/.ollama"]
+    expose:
+      - "11434"
+    profiles: ["ollama"]
+    volumes:
+      - ./ollama/data:/root/.ollama
     environment:
       OLLAMA_CONTEXT_LENGTH: "64000"
 
   api:
     build: ./backend
     depends_on:
-      postgres: {condition: service_healthy}
-      redis: {condition: service_started}
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     environment:
-      DATABASE_URL: postgresql://postgres:secret@postgres:5432/panchayat
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-secret}@postgres:5432/${POSTGRES_DB:-panchayat}
       REDIS_URL: redis://redis:6379
       LLM_BASE_URL: http://ollama:11434/v1
-      LLM_MODEL: qwen2.5:7b-instruct
-    ports: ["8000:8000"]
-    volumes: ["./backend:/app"]
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b-instruct}
+    ports:
+      - "2.29.197.65:8001:8000"
+    volumes:
+      - ./backend:/app
 
   web:
     build: ./frontend
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
-    ports: ["3000:3000"]
-    depends_on: [api]
+      NEXT_PUBLIC_API_URL: http://2.29.197.65:8001
+    ports:
+      - "2.29.197.65:3001:3000"
+    depends_on:
+      - api

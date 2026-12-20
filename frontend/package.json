@@ -8,12 +8,18 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "clsx": "2.1.1",
+    "indiamap": "^1.0.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "0.446.0",
     "next": "14.2.15",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+    "react-leaflet": "4.2.1",
     "recharts": "2.12.7"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.23",
     "@types/node": "20.16.10",
     "@types/react": "18.3.11",
     "tailwindcss": "3.4.13",

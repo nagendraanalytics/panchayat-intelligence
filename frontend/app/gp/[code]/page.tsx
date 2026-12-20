@@ -5,9 +5,9 @@ import Link from "next/link";
 import {
   Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip,
-  CartesianGrid, BarChart, Bar, Cell, ScatterChart, Scatter,
+  CartesianGrid, BarChart, Bar, Cell,
 } from "recharts";
-import { getGP, askChat, type GPFull } from "@/lib/api";
+import { getGP, askChat, type GPFull } from "../../../lib/api";
 
 const COLOR = (score: number) =>
   score >= 80 ? "#34d399" : score >= 60 ? "#38bdf8" : score >= 40 ? "#fbbf24" : "#f87171";
@@ -55,14 +55,16 @@ export default function GPCommandCenter() {
 
   return (
     <div className="grid-bg" style={{ minHeight: "100vh", padding: "24px 32px 64px" }}>
-      {/* Top bar */}
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
         <div>
-          <Link href="/" style={{ color: "#64748b", fontSize: 13 }}>← All GPs</Link>
+          <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+            <Link href="/" style={{ color: "#64748b", fontSize: 13 }}>← All GPs</Link>
+            <Link href="/map" style={{ color: "#38bdf8", fontSize: 13 }}>National Map</Link>
+          </div>
           <h1 style={{ fontSize: 28, fontWeight: 800, margin: "4px 0 0" }}>
             {gp.gp_code}
             <span style={{ marginLeft: 12, fontSize: 13, color: "#64748b", fontWeight: 500 }}>
-              Cycle {gp.cycle_year}
+              {gp.name ? `${gp.name} · ` : ""}Cycle {gp.cycle_year}
             </span>
           </h1>
         </div>
@@ -71,12 +73,11 @@ export default function GPCommandCenter() {
             ● LIVE
           </span>
           <span style={{ padding: "6px 12px", borderRadius: 999, background: "#0f1b33", border: "1px solid #1e2b4a", fontSize: 12, color: "#94a3b8" }}>
-            29 subjects
+            {subjects.length || 29} subjects
           </span>
         </div>
       </header>
 
-      {/* KPI cards */}
       <section style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
         <KPI title="Performance Score" value={gp.performance} sub={gp.class} accent={COLOR(gp.performance)} />
         <KPI title="Status Score (S)" value={gp.status} sub="Current position 0–100" accent="#38bdf8" />
@@ -84,7 +85,6 @@ export default function GPCommandCenter() {
         <KPI title="Trajectory" value={gp.quadrant} sub="Leader · Rising · Stagnant · Lagging" accent="#34d399" isText />
       </section>
 
-      {/* Charts row */}
       <section style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 16, marginTop: 16 }}>
         <div className="glass" style={{ padding: 20 }}>
           <h3 style={{ fontSize: 14, color: "#94a3b8", margin: "0 0 12px", textTransform: "uppercase", letterSpacing: 1 }}>
@@ -118,35 +118,44 @@ export default function GPCommandCenter() {
         </div>
       </section>
 
-      {/* Subjects heatmap grid */}
       <section className="glass" style={{ padding: 20, marginTop: 16 }}>
-        <h3 style={{ fontSize: 14, color: "#94a3b8", margin: "0 0 16px", textTransform: "uppercase", letterSpacing: 1 }}>
-          All 29 Subjects — Status Heatmap
-        </h3>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <h3 style={{ fontSize: 14, color: "#94a3b8", margin: 0, textTransform: "uppercase", letterSpacing: 1 }}>
+            All 29 Subjects — Click Any Tile to Drill Down to Indicators
+          </h3>
+          <span style={{ fontSize: 12, color: "#64748b" }}>GP → Subject → Sub-component → Indicator</span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 10 }}>
           {subjects.map((s) => (
-            <div
+            <Link
               key={s.subject_no}
-              title={`${s.name} — score ${s.score}`}
-              style={{
-                padding: 12,
-                borderRadius: 10,
-                background: "#0a1224",
-                border: `1px solid ${COLOR(s.score)}55`,
-                boxShadow: `inset 0 0 20px ${COLOR(s.score)}18`,
-              }}
+              href={`/gp/${encodeURIComponent(gp.gp_code)}/subject/${s.subject_no}`}
+              style={{ textDecoration: "none", color: "inherit" }}
             >
-              <div style={{ fontSize: 11, color: "#64748b" }}>#{s.subject_no} · T{s.tier}</div>
-              <div style={{ fontSize: 22, fontWeight: 800, color: COLOR(s.score), marginTop: 2 }}>{s.score}</div>
-              <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {s.name}
+              <div
+                title={`${s.name} — score ${s.score} (click to drill down)`}
+                style={{
+                  padding: 12,
+                  borderRadius: 10,
+                  background: "#0a1224",
+                  border: `1px solid ${COLOR(s.score)}55`,
+                  boxShadow: `inset 0 0 20px ${COLOR(s.score)}18`,
+                  cursor: "pointer",
+                  transition: "transform 120ms ease",
+                }}
+              >
+                <div style={{ fontSize: 11, color: "#64748b" }}>#{s.subject_no} · T{s.tier}</div>
+                <div style={{ fontSize: 22, fontWeight: 800, color: COLOR(s.score), marginTop: 2 }}>{s.score}</div>
+                <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {s.name}
+                </div>
+                <div style={{ marginTop: 6, fontSize: 10, color: "#38bdf8" }}>Drill down →</div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Bottom row: Weakest + Attribution + Chat */}
       <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 16 }}>
         <div className="glass" style={{ padding: 20 }}>
           <h3 style={{ fontSize: 14, color: "#94a3b8", margin: "0 0 12px", textTransform: "uppercase", letterSpacing: 1 }}>
@@ -187,7 +196,6 @@ export default function GPCommandCenter() {
         </div>
       </section>
 
-      {/* AI Copilot */}
       <section className="glass glow-border" style={{ padding: 20, marginTop: 16 }}>
         <h3 style={{ fontSize: 14, color: "#94a3b8", margin: "0 0 12px", textTransform: "uppercase", letterSpacing: 1 }}>
           AI Copilot — Ask about {gp.gp_code}

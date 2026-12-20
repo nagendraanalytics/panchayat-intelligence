@@ -1,0 +1,7 @@
+gp_code,cycle_year,subject_no,sub_component_id,sub_component_name,sub_component_weight,indicator_id,indicator_name,unit,raw_value,target_value,normalised_score,source_type,evidence_ref,problem_summary,improvement_summary,scheme_code,attribution_tier
+LGD-200001,2025,11,11.1,Source inventory,0.20,S11-I02,% sources Class A/B,%,92,85,95,P,PAI 2.0 portal,1 well unprotected,Well protected,JJM,0.85
+LGD-200001,2025,11,11.2,Household coverage,0.30,S11-I04,% HH with functional tap connection (FHTC),%,88,95,90,P,JJM IMIS,Some HH pending,FHTC drive,JJM,0.90
+LGD-200001,2025,17,17.2,Retention and transition,0.25,S17-I05,Grade 1->5 retention rate,%,86,95,72,P,UDISE+,Dropout after grade 5,Bridge course,Samagra Shiksha,0.60
+LGD-200001,2025,23,23.1,Sanitation coverage,0.25,S23-I01,% HH with functional toilet,%,94,95,95,P,SBM-G MIS,5 damaged toilets,150 verified,SBM-G,0.90
+LGD-200002,2025,11,11.2,Household coverage,0.30,S11-I04,% HH with functional tap connection (FHTC),%,70,95,70,P,JJM IMIS,25 HH pending,FHTC drive,JJM,0.75
+LGD-200002,2025,17,17.5,Learning outcomes,0.15,S17-I21,% Grade 3 foundational literacy,%,48,85,48,P,PARAKH/NAS,Low FLN levels,Remedial classes,NULL,

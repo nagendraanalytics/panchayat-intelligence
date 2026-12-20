@@ -246,3 +246,14 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 >>>>>>> 41997212de9022c8c88c1c5ef4db0aa86557e246
+
+# Large generated data files
+backend/data/tn_gp_lgd.csv
+backend/data/tn_gp_lgd_clean.csv
+backend/data/tn_pai_full.csv
+backend/data/tn_pai_2023_24.csv
+backend/data/tn_pai_2023_24_clean.csv
+backend/data/tn_pai_clean.csv
+backend/data/pai_staging_full*
+backend/data/pai_staging*
+backend/data/*_clean.csv
